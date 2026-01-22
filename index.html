@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AM&HC Nursing Care | Premium Home Health Services Islamabad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --royal-blue: #004AAD;
+      --healing-teal: #14b8a6;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    section {
+      scroll-margin-top: 80px; /* Offset for sticky header */
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .btn-glow {
+      box-shadow: 0 4px 14px 0 rgba(0, 74, 173, 0.3);
+      transition: all 0.3s ease;
+    }
+    .btn-glow:hover {
+      box-shadow: 0 6px 20px rgba(0, 74, 173, 0.5);
+      transform: translateY(-2px);
+    }
+    .pill-button {
+      border-radius: 50px;
+    }
+    .glass-morphism {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    /* Fade-in Animation Utility */
+    .fade-in-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+    }
+    .fade-in-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "react/": "https://esm.sh/react@^19.2.3/",
+      "react": "https://esm.sh/react@^19.2.3",
+      "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+    }
+  }
+  </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-white text-slate-900 overflow-x-hidden">
+  <div id="root"></div>
+  <script>
+    // Intersection Observer for scroll animations across all major sections
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Observe all section elements for the fade-in effect
+      document.querySelectorAll('section').forEach(section => {
+        section.classList.add('fade-in-on-scroll');
+        observer.observe(section);
+      });
+    });
+  </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
